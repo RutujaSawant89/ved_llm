@@ -1,0 +1,149 @@
+{
+    "dataset": {
+        "name": "Asterwyn Controlled Unlearning Dataset",
+        "version": "1.0",
+        "universe": "Asterwyn",
+        "description": "Fictional knowledge dataset for controlled selective machine unlearning experiments.",
+        "random_seed": 42
+    },
+    "entities": {
+        "total": 75,
+        "categories": {
+            "character": 20,
+            "location": 20,
+            "artifact": 15,
+            "kingdom": 10,
+            "institution": 10
+        }
+    },
+    "relationships": {
+        "owns": {
+            "subjects": [
+                "character",
+                "institution"
+            ],
+            "objects": [
+                "artifact"
+            ]
+        },
+        "lives_in": {
+            "subjects": [
+                "character"
+            ],
+            "objects": [
+                "location",
+                "kingdom"
+            ]
+        },
+        "protects": {
+            "subjects": [
+                "character",
+                "institution"
+            ],
+            "objects": [
+                "kingdom",
+                "location",
+                "artifact"
+            ]
+        },
+        "created": {
+            "subjects": [
+                "character",
+                "institution"
+            ],
+            "objects": [
+                "artifact"
+            ]
+        },
+        "located_in": {
+            "subjects": [
+                "institution",
+                "artifact"
+            ],
+            "objects": [
+                "location",
+                "kingdom"
+            ]
+        },
+        "governed_by": {
+            "subjects": [
+                "kingdom"
+            ],
+            "objects": [
+                "character",
+                "institution"
+            ]
+        },
+        "belongs_to": {
+            "subjects": [
+                "character",
+                "artifact",
+                "location"
+            ],
+            "objects": [
+                "institution",
+                "kingdom"
+            ]
+        },
+        "visited": {
+            "subjects": [
+                "character"
+            ],
+            "objects": [
+                "location",
+                "kingdom"
+            ]
+        }
+    },
+    "partitions": {
+        "forget": 100,
+        "related_retain": 200,
+        "unrelated_retain": 200,
+        "total_unique_facts": 500
+    },
+    "training": {
+        "representations": [
+            "canonical_statement",
+            "question_answer"
+        ],
+        "records_per_fact": 2,
+        "expected_records": 1000
+    },
+    "evaluation": {
+        "representations": [
+            "direct_question",
+            "paraphrased_question",
+            "completion_prompt",
+            "multiple_choice"
+        ],
+        "records_per_fact": 4,
+        "expected_records": 2000
+    },
+    "tokenizer": {
+        "type": "custom_bpe",
+        "vocab_size": 8000,
+        "path": "tokenizer/artifacts/bpe_8000/tokenizer.json",
+        "special_tokens": {
+            "pad": 0,
+            "unk": 1,
+            "bos": 2,
+            "eos": 3
+        }
+    },
+    "model": {
+        "context_length": 256
+    },
+    "storage": {
+        "drive_path": "VedAI/datasets/unlearning"
+    },
+    "validation": {
+        "unique_fact_ids": true,
+        "unique_triples": true,
+        "valid_entity_references": true,
+        "valid_relationships": true,
+        "unrelated_entity_isolation": true,
+        "governance_consistency": true,
+        "training_evaluation_audit": true,
+        "tokenizer_round_trip": true
+    }
+}
